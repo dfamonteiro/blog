@@ -11,13 +11,15 @@ externalLink = ""
 series = []
 +++
 
-The world doesn't really need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on this technology that is sure to redefine what it means to be a knowledge worker and, by extension (and far more relevant to me), what it means to be a software engineer.
+The world doesn't really need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the definining technology of the decade, and in particular how software engineering will change because of it.
 
-<!-- As I write these words, word has come out that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), with guidance from [Levent Alpöge](https://alpo.ge/). Just like that, one of the biggest unsolved problems in mathematics has been solved by LLMs producing 17 million lines of machine-checkable [Lean](https://lean-lang.org/) code. -->
+## An undeniable future
+
+As I write these words, word has come out that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) (with guidance from [Levent Alpöge](https://alpo.ge/)). It's hard to understate the magnitude of this achievement - many mathematicians believed they would not live to see this day! And this is just one result in an ever-growing list of impressive mathematical results that were achieved by LLMs.
+
+Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a small tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider: **LLMs are absolutely devouring mathematics**.
 
 <!-- 
-In 2011, Marc Andreessen famously remarked that ["software is eating the world"](https://a16z.com/why-software-is-eating-the-world/). Fifteen years later, LLMs are eating software
-
 and by doing so, role software engineering had changed / being redefined
 
 Are SEs necessary? yes ownership
