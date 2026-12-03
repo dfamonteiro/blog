@@ -15,10 +15,13 @@ The world doesn't really need another AI think piece... and yet, as I'm witnessi
 
 ## An undeniable future
 
-As I write these words, word has come out that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) (with guidance from [Levent Alpöge](https://alpo.ge/)). It's hard to understate the magnitude of this achievement - many mathematicians believed they would not live to see this day! And this is just one result in an ever-growing list of impressive mathematical results that were achieved by LLMs.
+As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] are still fresh in my mind. It's hard to understate the magnitude of this achievement - many mathematicians believed they would not live to see this day! And this is just one result in an ever-growing list of impressive mathematical results that were achieved by LLMs.
+
+[^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
 Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a small tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**.
 
+The same AI  that solves math struggles with arch tweet
 <!-- 
 and by doing so, role software engineering had changed / being redefined
 
