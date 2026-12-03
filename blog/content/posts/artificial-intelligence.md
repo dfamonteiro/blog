@@ -15,7 +15,7 @@ The world doesn't really need another AI think piece... and yet, as I'm witnessi
 
 ## An undeniable future
 
-As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] are still fresh in my mind. It's hard to understate the magnitude of this achievement - many mathematicians believed they would not live to see this day! And this is just one result in an ever-growing list of impressive mathematical results that were achieved by LLMs.
+As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] are still fresh in my mind. It's hard to understate the magnitude of this achievement - one of the most notorious problems in mathemathics, so difficult that that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
