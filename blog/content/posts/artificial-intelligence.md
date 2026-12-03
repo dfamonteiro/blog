@@ -11,7 +11,7 @@ externalLink = ""
 series = []
 +++
 
-The world really doesn't need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the definining technology of the decade, and in particular how software engineering will change because of it.
+The world really doesn't need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the defining technology of the decade, and in particular how software engineering will change because of it.
 
 ## An undeniable future
 
@@ -19,7 +19,7 @@ As I write these words, the news that [the Riemann hypothesis has been proved by
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
-Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**, and in doing so are posing serious existential questions to the role of mathematicians in... well... mathematics.[^2]
+Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**, and in doing so are posing serious existential questions regarding the role of mathematicians in... well... mathematics.[^2]
 
 [^2]: I'd like to give a note of support to all the mathematicians that are bound to be affected by these AI systems one way or another.
 
@@ -31,6 +31,14 @@ Oh, and it turns out they are pretty good at criptography too:
 >
 > <span>- </span> <span><a href="https://x.com/Cloudflare">@Cloudflare</a></span>, <span><a href="https://x.com/Cloudflare/status/2128331729010115041">03-Dec-2026</a></span>
 
+Underestimate the power of linear algebra at your own peril.
+
+<!-- 
+## Interesting times for software engineering
+
+It's hard to believe that the same  -->
+
+<!-- At this point, its undeniable that LLMs will have a transformative effect on the -->
 <!-- We should pay close attention to what is happenning to mathematics and mathematicians, because some version of it will happen to most forms of knowledge work in the very near future. -->
 
 <!-- The same AI  that solves math struggles with arch tweet -->
