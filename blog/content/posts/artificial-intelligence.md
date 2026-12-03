@@ -33,10 +33,28 @@ Oh, and it turns out they are pretty good at criptography too:
 
 Underestimate the power of linear algebra at your own peril.
 
-<!-- 
-## Interesting times for software engineering
+## And what about software engineering?
 
-It's hard to believe that the same  -->
+That's the question in all our minds, isn't it?
+
+### Take #1 - There will be four software engineer arquetypes
+
+### Take #2 - Verification, verification, verification
+
+- msft balmer meme
+- Your agentic loops will only be as good as your verification capabilities
+
+### Take #3 - Developer experience is everything
+
+- Relentlessly optimize your Software development
+
+### Take #4 - Beware of Amdahl's law
+
+<!-- My thoughts can be best summarised by this tweet:
+
+> I don’t care about the Riemann hypothesis I want the AI to figure out cache invalidation
+>
+> <span>- </span> <span><a href="https://x.com/jacobmparis/">@jacobmparis</a></span>, <span><a href="https://x.com/jacobmparis/status/2124528883827380558">22-Nov-2026</a></span> -->
 
 <!-- At this point, its undeniable that LLMs will have a transformative effect on the -->
 <!-- We should pay close attention to what is happenning to mathematics and mathematicians, because some version of it will happen to most forms of knowledge work in the very near future. -->
