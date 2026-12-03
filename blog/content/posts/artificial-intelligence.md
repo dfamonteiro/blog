@@ -19,9 +19,19 @@ As I write these words, the news that [the Riemann hypothesis has been proved by
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
-Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a small tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**.
+Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**, and in doing so are posing serious existential questions to the role of mathematicians in... well... mathematics.[^2]
 
-The same AI  that solves math struggles with arch tweet
+[^2]: I'd like to give a note of support to all the mathematicians that are bound to be affected by these AI systems one way or another.
+
+Oh, and it turns out they are pretty good at criptography, to the surprise of absolutely no one:
+
+> **Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography:**
+>
+> We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the Internet. Read more: <https://cfl.re/49fhK3H>
+>
+> <span>- </span> <span><a href="https://x.com/Cloudflare">@Cloudflare</a></span>, <span><a href="https://x.com/Cloudflare/status/2128331729010115041">03-Dec-2026</a></span>
+
+<!-- The same AI  that solves math struggles with arch tweet -->
 <!-- 
 and by doing so, role software engineering had changed / being redefined
 
