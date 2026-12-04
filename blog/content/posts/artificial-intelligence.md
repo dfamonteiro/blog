@@ -13,7 +13,7 @@ series = []
 
 The world really doesn't need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the defining technology of the decade, and in particular how software engineering will change because of it.
 
-## An undeniable future
+## An undeniable future is coming
 
 As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] are still fresh in my mind. It's hard to understate the magnitude of this achievement - one of the most notorious problems in mathemathics, so difficult that that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
 
@@ -35,9 +35,21 @@ Underestimate the power of linear algebra at your own peril.
 
 ## And what about software engineering?
 
-That's the question in all our minds, isn't it?
+That's the question in all our minds, isn't it? How will software engineering need to change to make the most of LLMs and coding agents? Will LLMs continue to improve to the point that software engineers will no longer be necessary? If that is the case, who the hell is going to be on firefighter duty when the server catches fire at 3AM?
 
-### Take #1 - There will be four software engineer arquetypes
+These are the types of questions that have been simmering in my mind for a while, until I remembered something I read a decade ago:
+
+<figure>
+    <img src="/images/artificial-intelligence/book.png" alt="A book cover.">
+    <figcaption><i>The basic laws of human stupidity</i>, by Carlo M. Cipolla</figcaption>
+</figure>
+
+TODO: Despite the title, it's a remarkably interesting book
+TODO: 4 quadrants, the power of over-simplification (very utilitarian)
+TODO: Let's shoehorn the entirety of software engineering into four quadrants
+TODO: Find a way to talk about the other takes?
+
+<!-- ### Take #1 - There will be four software engineer arquetypes
 
 ### Take #2 - Verification, verification, verification
 
@@ -49,6 +61,14 @@ That's the question in all our minds, isn't it?
 - Relentlessly optimize your Software development
 
 ### Take #4 - Beware of Amdahl's law
+
+### Take #5 - Junior engineer should only have very limited access to AI when they start
+
+### Take #6 - Requirement engineering
+### Take #7 - Standard is higher
+### Take #8 - Programmer is dead
+### Take #8 - The quality of your agentic loops will only be as good as the experience of writing tests
+ -->
 
 <!-- My thoughts can be best summarised by this tweet:
 
