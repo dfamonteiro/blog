@@ -39,15 +39,24 @@ That's the question in all our minds, isn't it? How will software engineering ch
 
 These are the types of questions that have been simmering in my mind for a while, until I remembered something I read a decade ago:
 
+### The basic laws of human stupidity
+
 <figure>
     <img src="/images/artificial-intelligence/book.png" alt="A book cover.">
     <figcaption><i>The basic laws of human stupidity</i>, by Carlo M. Cipolla</figcaption>
 </figure>
 
-TODO: Despite the title, it's a remarkably interesting book
-TODO: 4 quadrants, the power of over-simplification (very utilitarian)
+For a book with such a drab title it's actually a pretty interesting read, with the author enunciating several "laws" that define, describe, and categorise several aspects of human behaviour from a utilitarian lens - of course these laws are completely bogus, but that doesn't stop the book from treating them as fundamental laws of the universe, much to my amusement.
+
+But there's a particular bit of the book that particularly stuck with me:
+
+> The Third Basic Law assumes, although it does not state it explicitly, that human beings fall into four basic categories: the helpless, the intelligent, the bandit and the stupid.
+
+Just like that, the entirety of humanity sorted into four quadrants, depending on whether their actions benefit themselves and whether their actions benefit society at large... or not.
+
+<!--
 TODO: Let's shoehorn the entirety of software engineering into four quadrants
-TODO: Find a way to talk about the other takes?
+TODO: Find a way to talk about the other takes? -->
 
 <!-- ### Take #1 - There will be four software engineer arquetypes
 
