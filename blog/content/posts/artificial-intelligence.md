@@ -1,7 +1,7 @@
 ﻿+++ 
 draft = true
 date = 2026-12-03T12:42:06+00:00
-title = "Artificial intelligence and human stupidity: a perspective on the future of software engineering"
+title = "Artificial intelligence and human stupidity: reflections on the future of software engineering"
 description = ""
 slug = ""
 authors = ["Daniel Monteiro"]
@@ -68,6 +68,7 @@ TODO: Find a way to talk about the other takes?
 ### Take #7 - Standard is higher
 ### Take #8 - Programmer is dead
 ### Take #8 - The quality of your agentic loops will only be as good as the experience of writing tests
+### Take #9 - Authenticity is the new moat
  -->
 
 <!-- My thoughts can be best summarised by this tweet:
