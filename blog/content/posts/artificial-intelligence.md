@@ -11,7 +11,7 @@ externalLink = ""
 series = []
 +++
 
-The world doesn't really need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the defining technology of the decade, and in particular how software engineering will change because of it.
+I keep having the same discussions about AI and LLMs with my work colleagues and to be frank, I'm getting a bit tired of rehashing the same talking points every 2-3 weeks over lunch. Therefore, I decided to write down my thoughts and opinions on what is set to be the defining technology of the decade and how it will redefine software engineering.
 
 ## An undeniable future is coming
 
@@ -19,7 +19,7 @@ As I write these words, the news that [the Riemann hypothesis has been proved by
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
-Originally I wanted to start this blog post by claiming that "LLMs are eating software" as a tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**, and in doing so are posing serious existential questions regarding the role of mathematicians in... well... mathematics.[^2]
+Originally I wanted to start this chapter by claiming that "LLMs are eating software" as a tip of the hat to [Marc Andreessen's famous essay](https://a16z.com/why-software-is-eating-the-world/), but recent events have forced me to reconsider my position: **LLMs are absolutely devouring Mathematics**, and in doing so are posing serious existential questions regarding the role of mathematicians in... well... mathematics.[^2]
 
 [^2]: I'd like to give a note of support to all the mathematicians that are bound to be affected by these AI systems one way or another.
 
@@ -35,7 +35,7 @@ Underestimate the power of linear algebra at your own peril.
 
 ## And what about software engineering?
 
-That's the question in all our minds, isn't it? How will software engineering need to change to make the most of LLMs and coding agents? Will LLMs continue to improve to the point that software engineers will no longer be necessary? If that is the case, who the hell is going to be on firefighter duty when the server catches fire at 3AM?
+That's the question in all our minds, isn't it? How will software engineering change to make the most out of LLMs and coding agents? Will LLMs continue to improve to the point that software engineers will no longer be necessary? If that is the case, who the hell is going to be on firefighter duty when the server catches fire at 3AM?
 
 These are the types of questions that have been simmering in my mind for a while, until I remembered something I read a decade ago:
 
@@ -69,6 +69,7 @@ TODO: Find a way to talk about the other takes?
 ### Take #8 - Programmer is dead
 ### Take #8 - The quality of your agentic loops will only be as good as the experience of writing tests
 ### Take #9 - Authenticity is the new moat
+### Take #10 - Fast tests
  -->
 
 <!-- My thoughts can be best summarised by this tweet:
