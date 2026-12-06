@@ -11,7 +11,7 @@ externalLink = ""
 series = []
 +++
 
-The world really doesn't need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the defining technology of the decade, and in particular how software engineering will change because of it.
+The world doesn't really need another AI think piece... and yet, as I'm witnessing the stratospheric rise of Claude and ChatGPT that started only a couple of years ago, I feel compelled to write down my thoughts and opinions on what is set to be the defining technology of the decade, and in particular how software engineering will change because of it.
 
 ## An undeniable future is coming
 
