@@ -31,7 +31,7 @@ Oh, and it turns out they are pretty good at criptography too:
 >
 > <span>- </span> <span><a href="https://x.com/Cloudflare">@Cloudflare</a></span>, <span><a href="https://x.com/Cloudflare/status/2128331729010115041">03-Dec-2026</a></span>
 
-Underestimate the power of linear algebra at your own peril.
+Underestimate the power of linear algebra at your own peril!
 
 ## And what about software engineering?
 
@@ -48,15 +48,15 @@ These are the types of questions that have been simmering in my mind for a while
 
 For a book with such a drab title it's actually a pretty interesting read, with the author enunciating several "laws" that define, describe, and categorise several aspects of human behaviour from a utilitarian lens - of course these laws are completely bogus, but that doesn't stop the book from treating them as fundamental laws of the universe, much to my amusement.
 
-But there's a particular bit of the book that particularly stuck with me:
+But there's a specific section of the book that particularly stuck with me:
 
 > The Third Basic Law assumes, although it does not state it explicitly, that human beings fall into four basic categories: the helpless, the intelligent, the bandit and the stupid.
 
-Just like that, the entirety of humanity sorted into four quadrants, depending on whether their actions benefit themselves and whether their actions benefit society at large... or not.
+Just like that, the entirety of humanity sorted into four quadrants, depending on whether their actions benefit themselves and whether their actions benefit society at large... or not. At first I was shocked, but then I realized: **as long as you have two dimensions and are crazy enough, you can shoehorn anything into four quadrants**.
 
-<!--
-TODO: Let's shoehorn the entirety of software engineering into four quadrants
-TODO: Find a way to talk about the other takes? -->
+You can see where this is going...
+
+## Let's shoehorn software engineering into four quadrants
 
 <!-- ### Take #1 - There will be four software engineer arquetypes
 
