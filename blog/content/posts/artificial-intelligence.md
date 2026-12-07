@@ -1,7 +1,7 @@
 ﻿+++ 
 draft = true
 date = 2026-12-03T12:42:06+00:00
-title = "Artificial intelligence and human stupidity: reflections on the future of software engineering"
+title = "Reflections on the future of software engineering"
 description = ""
 slug = ""
 authors = ["Daniel Monteiro"]
@@ -35,28 +35,22 @@ Underestimate the power of linear algebra at your own peril!
 
 ## And what about software engineering?
 
-That's the question in all our minds, isn't it? How will software engineering change to make the most out of LLMs and coding agents? Will LLMs continue to improve to the point that software engineers will no longer be necessary? If that is the case, who the hell is going to be on firefighter duty when the server catches fire at 3AM?
+That's the million dollar question.[^3] Will LLMs "solve" software engineering? I doubt it: mathematics has a completely different level of rigour and verifiability compared to software engineering.
 
-These are the types of questions that have been simmering in my mind for a while, until I remembered something I read a decade ago:
+[^3]: Or to be more economically accurate, the multi-trillion dollar question?
 
-### The basic laws of human stupidity
+I won't pretend that I know with certainty what the future holds for us software engineers, but I'm more than happy to make some educated guesses.
+
+### The four quadrants of software engineering
+
+You can divide the tasks that software engineers do into four quadrants:
 
 <figure>
-    <img src="/images/artificial-intelligence/book.png" alt="A book cover.">
-    <figcaption><i>The basic laws of human stupidity</i>, by Carlo M. Cipolla</figcaption>
+    <img src="/images/artificial-intelligence/Quadrant.excalidraw.png" alt="A quadrant">
+    <figcaption>Software engineering tasks sorted by whether or not they are easy to do, and whether or not they are easy to verify. Don't take the position of these tasks too seriously - they are just here as examples.</figcaption>
 </figure>
 
-For a book with such a drab title it's actually a pretty interesting read, with the author enunciating several "laws" that define, describe, and categorise several aspects of human behaviour from a utilitarian lens - of course these laws are completely bogus, but that doesn't stop the book from treating them as fundamental laws of the universe, much to my amusement.
-
-But there's a specific section of the book that particularly stuck with me:
-
-> The Third Basic Law assumes, although it does not state it explicitly, that human beings fall into four basic categories: the helpless, the intelligent, the bandit and the stupid.
-
-Just like that, the entirety of humanity sorted into four quadrants, depending on whether their actions benefit themselves and whether their actions benefit society at large... or not. At first I was shocked, but then I realized: **as long as you have two dimensions and are crazy enough, you can shoehorn anything into four quadrants**.
-
-You can see where this is going...
-
-## Let's shoehorn software engineering into four quadrants
+<!-- Software engineers of different domains and different levels of seniority are seeing LLMs impact them in very different ways, and the  -->
 
 <!-- ### Take #1 - There will be four software engineer arquetypes
 
