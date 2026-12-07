@@ -35,7 +35,7 @@ Underestimate the power of linear algebra at your own peril!
 
 ## And what about software engineering?
 
-That's the million dollar question.[^3] Will LLMs "solve" software engineering? I doubt it: mathematics has a completely different level of rigour and verifiability compared to software engineering.
+That's the million dollar question.[^3] Will LLMs "solve" software engineering? I doubt it: mathematics has a completely different level of rigour and verifiability compared to software engineering. That doesn't mean, however, that coding agents won't revolutionize software engineering.
 
 [^3]: Or to be more economically accurate, the multi-trillion dollar question?
 
@@ -43,14 +43,11 @@ I won't pretend that I know with certainty what the future holds for us software
 
 ### The four quadrants of software engineering
 
-You can divide the tasks that software engineers do into four quadrants:
+To understand how coding agents will impact you, you must first reflect on the type of tasks you do in your daily work:
 
-<figure>
-    <img src="/images/artificial-intelligence/Quadrant.excalidraw.png" alt="A quadrant">
-    <figcaption>Software engineering tasks sorted by whether or not they are easy to do, and whether or not they are easy to verify. Don't take the position of these tasks too seriously - they are just here as examples.</figcaption>
-</figure>
+![A quadrant](/images/artificial-intelligence/Quadrant.excalidraw.png)
 
-<!-- Software engineers of different domains and different levels of seniority are seeing LLMs impact them in very different ways, and the  -->
+Software engineers of different domains and levels of seniority are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category A, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live mostly in category B and it's unlikely you are getting many speedups from AI usage.
 
 <!-- ### Take #1 - There will be four software engineer arquetypes
 
