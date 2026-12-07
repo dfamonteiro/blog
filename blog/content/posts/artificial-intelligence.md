@@ -47,7 +47,11 @@ To understand how coding agents will impact you, you must first reflect on the t
 
 ![A quadrant](/images/artificial-intelligence/Quadrant.excalidraw.png)
 
-Software engineers of different domains and levels of seniority are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category A, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live mostly in category B and it's unlikely you are getting many speedups from AI usage.
+Software engineers of different domains and levels of seniority are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category A, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live in category B and it's unlikely you are getting many speedups from AI usage.
+
+
+
+<!-- I hope that with this framework it becomes clear why mathematics has -->
 
 <!-- ### Take #1 - There will be four software engineer arquetypes
 
