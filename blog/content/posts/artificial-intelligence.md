@@ -65,7 +65,9 @@ The types of tasks that be autonomously performed by agents with little to no hu
 
 ### 2. Goal-based software engineering
 
-- TODO
+I named this zone "goal-based" software engineering because I want to contrast it to zone `1` which is mostly well-defined "task-based" software engineering. For lack of a better way to describe it, I'd call this work "stuff that senior/principal software engineers do", such as long-term stewardship of projects/codebases, high-level software arquitecture, design and development of technically complex features, etc. Not the type of tasks agents excel at.
+
+In general I would say these are tasks that require some level of [taste](/posts/philosophy-of-code-design/).
 
 ### 3. Agentic loop development
 
@@ -75,16 +77,26 @@ Fundamentally, the point of this type of work is to shift tasks from zones `2` a
 
 ### 4. Cooperative software engineering
 
-- TODO
+Software engineering tasks that humans could do by themselves, but by leveraging coding agents they now do it a lot faster. Standard feature development falls under this umbrella, which therefore means that most of software engineers' time is spent here.
+
+I wonder how this category will look in the future, specially when taking into consideration that companies are very economically motivated to make feature development as cheap as possible.
 
 ## Take #2 - Verification, verification, verification
 
 <figure>
     <img src="/images/artificial-intelligence/verification.png" alt="The Wafer system state loop">
-    <figcaption>Me trying to convince my colleagues that higher quality tests are the way to go to make coding agents work better with our codebase.</figcaption>
+    <figcaption>Me trying to convince my colleagues that high quality sociable unit tests are the way to go to make coding agents work better with our codebase.</figcaption>
 </figure>
 
-<!-- Here's an outrageous take: the quality of your tests will matter more than the quality of your source code. -->
+Here's an outrageous take: **the quality of your test suite will matter more than the quality of your source code**. And by quality I don't just mean code coverage, I also mean test execution speed: if your tests take hours to run, your agent will have to pick and choose which tests are executed to validate the code changes that were made, which leads to the possibility of broken tests only being detected with a full test run. You don't want this, trust me.
+
+Do yourself a favour and invest in the testability of your code:
+
+1. Everything that can be covered with unit tests should be covered with unit tests, with some caveats:
+    - The only mocks should be the database and other external dependencies. Avoid mocks of "intermediate" interfaces.
+    - If your project is extremely reliant on an internal dependency (e.g. a library), the code of this dependency must also be covered by [sociable unit tests](https://martinfowler.com/bliki/UnitTest.html), otherwise you will only be able to sleep at night with a million integration tests which take a lot of time to run.
+2. Be frugal, but thorough with integration and E2E tests - make sure every test is worth its execution time in CI.
+3. If you're working on distributed systems or more foundational software, look into [deterministic simulation testing](https://antithesis.com/docs/resources/deterministic_simulation_testing/) and [property-based testing](https://antithesis.com/docs/resources/property_based_testing/).
 
 <!-- 
 
@@ -102,6 +114,7 @@ Fundamentally, the point of this type of work is to shift tasks from zones `2` a
 ### Take #8 - The quality of your agentic loops will only be as good as the experience of writing tests
 ### Take #9 - Authenticity is the new moat
 ### Take #10 - Fast tests
+### Take #11 - Most agentic development problems are actually software architecture problems
  -->
 
 <!-- My thoughts can be best summarised by this tweet:
