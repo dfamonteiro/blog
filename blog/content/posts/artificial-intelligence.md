@@ -47,20 +47,46 @@ To understand how coding agents will impact you, you must first reflect on the t
 
 ![A quadrant](/images/artificial-intelligence/Quadrant.excalidraw.png)
 
-Software engineers of different domains and seniority levels are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category A, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live in category B and it's unlikely you are getting many speedups from AI usage.
+Software engineers of different domains and seniority levels are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category `A`, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live in category `B` and it's unlikely you are getting many speedups from AI usage.
 
 I've personally found this mental framework a very useful [frame of reference](https://en.wikipedia.org/wiki/Frame_of_reference) to ground how I think about AI, and it serves as the foundation underlying most of most of my opinions about this topic. And speaking of opinions...
 
-## Take #1 - There will be four ??? (software engineering zones?)
+## Take #1 - There will be four archetypes of software engineering work
 
-<!-- I hope that with this framework it becomes clear why mathematics has -->
+![Top half of the quadrant](/images/artificial-intelligence/Take1.excalidraw.png)
 
-<!-- ### Take #1 - There will be four software engineer arquetypes
+### 1. Trivially automatable software development tasks
 
-### Take #2 - Verification, verification, verification
+The types of tasks that be autonomously performed by agents with little to no human intervention. For example:
 
-- msft balmer meme
-- Your agentic loops will only be as good as your verification capabilities
+- Ticket triage
+- Creation of regression tests for open bugs
+- Analysis of logs
+
+### 2. Goal-based software engineering
+
+- TODO
+
+### 3. Agentic loop development
+
+Everything that makes coding agents and LLMs more capable of completing their tasks reliably, such as development of skills, MCPs, CLI tools made specifically for agents, etc.
+
+Fundamentally, the point of this type of work is to shift tasks from zones `2` and `4` to the left, i.e. towards zone `1`. The more to the left a task is, the more likely an agent can finish a task without needing rework.
+
+### 4. Cooperative software engineering
+
+- TODO
+
+## Take #2 - Verification, verification, verification
+
+<figure>
+    <img src="/images/artificial-intelligence/verification.png" alt="The Wafer system state loop">
+    <figcaption>Me trying to convince my colleagues that higher quality tests are the way to go to make coding agents work better with our codebase.</figcaption>
+</figure>
+
+<!-- Here's an outrageous take: the quality of your tests will matter more than the quality of your source code. -->
+
+<!-- 
 
 ### Take #3 - Developer experience is everything
 
