@@ -98,43 +98,10 @@ Do yourself a favour and invest in the testability of your code:
 2. Be frugal, but thorough with integration and E2E tests - make sure every test is worth its execution time in CI.
 3. If you're working on distributed systems or more foundational software, look into [deterministic simulation testing](https://antithesis.com/docs/resources/deterministic_simulation_testing/) and [property-based testing](https://antithesis.com/docs/resources/property_based_testing/).
 
-<!-- 
+## Take #3 - Beware of Amdahl's law
 
-### Take #3 - Developer experience is everything
+## Take #4 - The programmer is dead, long live the software engineer
 
-- Relentlessly optimize your Software development
+## Take #5 - Most agentic development problems are actually developer experience problems
 
-### Take #4 - Beware of Amdahl's law
-
-### Take #5 - Junior engineer should only have very limited access to AI when they start
-
-### Take #6 - Requirement engineering
-### Take #7 - Standard is higher
-### Take #8 - Programmer is dead
-### Take #8 - The quality of your agentic loops will only be as good as the experience of writing tests
-### Take #9 - Authenticity is the new moat
-### Take #10 - Fast tests
-### Take #11 - Most agentic development problems are actually software architecture problems
- -->
-
-<!-- My thoughts can be best summarised by this tweet:
-
-> I don’t care about the Riemann hypothesis I want the AI to figure out cache invalidation
->
-> <span>- </span> <span><a href="https://x.com/jacobmparis/">@jacobmparis</a></span>, <span><a href="https://x.com/jacobmparis/status/2124528883827380558">22-Nov-2026</a></span> -->
-
-<!-- At this point, its undeniable that LLMs will have a transformative effect on the -->
-<!-- We should pay close attention to what is happenning to mathematics and mathematicians, because some version of it will happen to most forms of knowledge work in the very near future. -->
-
-<!-- The same AI  that solves math struggles with arch tweet -->
-<!-- 
-and by doing so, role software engineering had changed / being redefined
-
-Are SEs necessary? yes ownership
-
-code generation is really good
-
-the basic laws of human stupidity -> 4 quadrants
-
-To AI or not to AI, that is the question
--> easy/hard to do, easy/hard to verify -->
+## Take #6 - Authenticity is the new moat
