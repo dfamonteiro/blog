@@ -90,7 +90,7 @@ I wonder how this category will look in the future, specially when taking into c
 
 Here's an outrageous take: **the quality of your test suite will matter more than the quality of your source code**. And by quality I don't just mean code coverage, I also mean test execution speed: if your tests take hours to run, your agent will have to pick and choose which tests are executed to validate the code changes that were made, which leads to the possibility of broken tests only being detected with a full test run. You don't want this, trust me.
 
-Do yourself a favour and invest in the testability of your code:
+Do yourself a favour and invest in the [testability](https://martinfowler.com/articles/practical-test-pyramid.html) of your code:
 
 1. Everything that can be covered with unit tests should be covered with unit tests, with some caveats:
     - The only mocks should be the database and other external dependencies. Avoid mocks of "intermediate" interfaces.
@@ -98,7 +98,11 @@ Do yourself a favour and invest in the testability of your code:
 2. Be frugal, but thorough with integration and E2E tests - make sure every test is worth its execution time in CI.
 3. If you're working on distributed systems or more foundational software, look into [deterministic simulation testing](https://antithesis.com/docs/resources/deterministic_simulation_testing/) and [property-based testing](https://antithesis.com/docs/resources/property_based_testing/).
 
-## Take #3 - Beware of Amdahl's law
+## Take #3 - Beware of [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law)
+
+You should spend some time reflecting on what would happen if the time one spends doing $x$ task on a daily basis goes to 0. For example, if you invest all your efforts into making backend and frontend development easier for agents, you might accidentally end up in a situation where agents get to have the fun of developing new features, while you are stuck with the unenviable job of writing tests for the code the LLM made.
+
+Think two steps ahead to avoid these situations.
 
 ## Take #4 - The programmer is dead, long live the software engineer
 
