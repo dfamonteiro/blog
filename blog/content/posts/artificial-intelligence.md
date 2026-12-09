@@ -110,10 +110,13 @@ The era of the programmer that simply implements user stories and goes home is o
 
 ## Take #5 - Software engineer/product owner hybrids will take over the world
 
-One of the biggest challenges in software engineering is that the PO that knows _what_ to build and the software engineer that knows _how_ to build it are two different persons, and getting these two different people to work together seamlessly and productively is a massive challenge.
+One of the biggest challenges in product development is that the PO that knows _what_ to build and the software engineer that knows _how_ to build it are two different persons, and getting these two personas to work together seamlessly and productively is a massive challenge.
 
-Incidentally, if you happen to be one of the rare cases that not only has a strong product vision, but also has serious technical chops, your only limiting factor will be your ability to use coding agents as technical leverage. Good luck, and godspeed!
+Incidentally, if you happen to be one of the rare cases that not only has a strong product vision, but also has serious technical chops, your only limiting factor will be your ability to leverage coding agents. The sky is the limit - good luck, and godspeed!
 
-## Take #6 - Most agentic development problems are actually software architecture problems
+## Take #6 - Most agentic development problems are actually developer experience problems
+
+
 
 ## Take #7 - Authenticity is the new moat
+
