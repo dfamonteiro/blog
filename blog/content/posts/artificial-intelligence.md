@@ -1,4 +1,4 @@
-﻿+++ 
+﻿+++
 draft = true
 date = 2026-12-03T12:42:06+00:00
 title = "Reflections on the future of software engineering"
@@ -124,7 +124,9 @@ Organizations that invested the necessary resources to make their software devel
 
 Every single word you have read in this website was typed in my keyboard by yours truly, because I **care**. I care deeply that my writing reflects my thoughts because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
 
-Every time that see someone pass blatanly LLM-written text as their own, I have to assume they just do not care about what they are writing; and if they don't care about what they are writing, then I won't bother with reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+Every time that see someone pass blatanly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+
+<!-- People will come to appreciate human-crafted text as a sign that someone went through the effort of -->
 
 <!-- I can only hope that as everyone becomes more and more fed up with "vibe-writing" -->
 
