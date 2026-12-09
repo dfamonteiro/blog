@@ -118,16 +118,14 @@ Incidentally, if you happen to be one of the rare cases that not only has a stro
 
 Organizations that invested the necessary resources to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
 
-## Take #7 - Human writing will become a sign of quality[^4]
+## Take #7 - Human writing will become a sign of caring[^4]
 
 [^4]: This take isn't really related to software engineering but it's a good one to close this blog post.
 
-Every single word you have read in this website was typed in my keyboard by yours truly, because I **care**. I care deeply that my writing reflects my thoughts because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
+Every time that I see someone try to pass blatanly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
 
-Every time that see someone pass blatanly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+As people become better at spotting AI-generated text, they will come to appreciate human-crafted text as a sign of quality and care, much like a watch lover appreciates the effort it goes into making a Rolex or a Grand Seiko. At least that's my hope.
 
-<!-- People will come to appreciate human-crafted text as a sign that someone went through the effort of -->
+Every single word, every sentence, every paragraph in this website was written by hand, because I **care**. I care deeply that my thoughts are reflected, to the best of my ability, in the words I write. I care because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
 
-<!-- I can only hope that as everyone becomes more and more fed up with "vibe-writing" -->
-
-<!-- Writing is part of your identity, and is part of your human connection to other people -->
+I hope you care too.
