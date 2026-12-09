@@ -116,7 +116,8 @@ Incidentally, if you happen to be one of the rare cases that not only has a stro
 
 ## Take #6 - Most agentic development problems are actually developer experience problems
 
-
+Organizations that invested the necessary time and effort to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
 
 ## Take #7 - Authenticity is the new moat
+
 
