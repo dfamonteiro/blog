@@ -116,8 +116,16 @@ Incidentally, if you happen to be one of the rare cases that not only has a stro
 
 ## Take #6 - Most agentic development problems are actually developer experience problems
 
-Organizations that invested the necessary time and effort to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
+Organizations that invested the necessary resources to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
 
-## Take #7 - Authenticity is the new moat
+## Take #7 - Human writing will become a sign of quality[^4]
 
+[^4]: This take isn't really related to software engineering but it's a good one to close this blog post.
 
+Every single word you have read in this website was typed in my keyboard by yours truly, because I **care**. I care deeply that my writing reflects my thoughts because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
+
+Every time that see someone pass blatanly LLM-written text as their own, I have to assume they just do not care about what they are writing; and if they don't care about what they are writing, then I won't bother with reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+
+<!-- I can only hope that as everyone becomes more and more fed up with "vibe-writing" -->
+
+<!-- Writing is part of your identity, and is part of your human connection to other people -->
