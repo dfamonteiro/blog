@@ -106,6 +106,14 @@ Always think ahead to avoid these types of situations.
 
 ## Take #4 - The programmer is dead, long live the software engineer
 
-## Take #5 - Most agentic development problems are actually developer experience problems
+The era of the programmer that simply implements user stories and goes home is over - LLMs will eventually take over this type of work. As standard programming tasks get more and more automated, the role of a software engineer will expand vertically (i.e. [software architecture, high-level stewardship of the codebase](#2-goal-based-software-engineering), responsibilities previously only held by principal engineers) and/or laterally (by becoming domain experts).
 
-## Take #6 - Authenticity is the new moat
+## Take #5 - Software engineer/product owner hybrids will take over the world
+
+One of the biggest challenges in software engineering is that the PO that knows _what_ to build and the software engineer that knows _how_ to build it are two different persons, and getting these two different people to work together seamlessly and productively is a massive challenge.
+
+Incidentally, if you happen to be one of the rare cases that not only has a strong product vision, but also has serious technical chops, your only limiting factor will be your ability to use coding agents as technical leverage. Good luck, and godspeed!
+
+## Take #6 - Most agentic development problems are actually software architecture problems
+
+## Take #7 - Authenticity is the new moat
