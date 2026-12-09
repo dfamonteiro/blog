@@ -100,9 +100,9 @@ Do yourself a favour and invest in the [testability](https://martinfowler.com/ar
 
 ## Take #3 - Beware of [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law)
 
-You should spend some time reflecting on what would happen if the time one spends doing $x$ task on a daily basis goes to 0. For example, if you invest all your efforts into making backend and frontend development easier for agents, you might accidentally end up in a situation where agents get to have the fun of developing new features, while you are stuck with the unenviable job of writing tests for the code the LLM made.
+You should spend some time reflecting on what would happen if the time an engineer spends doing $x$ task on a daily basis goes to 0. For example: if you invest all your efforts into making backend and frontend development easier for agents, you might accidentally end up in a situation where agents get to have all the fun of developing new features, while you are stuck with the unenviable job of writing tests for the code the LLM made!
 
-Think two steps ahead to avoid these situations.
+Always think ahead to avoid these types of situations.
 
 ## Take #4 - The programmer is dead, long live the software engineer
 
