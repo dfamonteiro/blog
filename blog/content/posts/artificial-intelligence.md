@@ -15,7 +15,7 @@ I keep having the same discussions about AI and LLMs with my work colleagues and
 
 ## An undeniable future is coming
 
-As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] are still fresh in my mind. It's hard to understate the magnitude of this achievement - one of the most notorious problems in mathemathics, so difficult that that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
+As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] is still fresh in my mind. It's hard to understate the magnitude of this achievement - one of the most notorious problems in mathematics, so difficult that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
@@ -23,7 +23,7 @@ Originally I wanted to start this chapter by claiming that "LLMs are eating soft
 
 [^2]: I'd like to give a note of support to all the mathematicians that are bound to be affected by these AI systems one way or another.
 
-Oh, and it turns out they are pretty good at criptography too:
+Oh, and it turns out they are pretty good at cryptography too:
 
 > **Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography:**
 >
@@ -49,7 +49,7 @@ To understand how coding agents will impact you, you must first reflect on the t
 
 Software engineers of different domains and seniority levels are having LLMs impact them in very different ways, and the main reason for this is the type of tasks that they do: if you do tasks that are primarily in category `A`, i.e. with an easily verifiable "definition of done", then you will be able to leverage LLMs to a significant degree; otherwise if you mostly have to deal with open-ended tasks where it's not easy to tell whether or not you've done a good job, you live in category `B` and it's unlikely you are getting many speedups from AI usage.
 
-I've personally found this mental framework a very useful [frame of reference](https://en.wikipedia.org/wiki/Frame_of_reference) to ground how I think about AI, and it serves as the foundation underlying most of most of my opinions about this topic. And speaking of opinions...
+I've personally found this mental framework a very useful [frame of reference](https://en.wikipedia.org/wiki/Frame_of_reference) to ground how I think about AI, and it serves as the foundation underlying most of my opinions about this topic. And speaking of opinions...
 
 ## Take #1 - There will be four archetypes of software engineering work
 
@@ -57,7 +57,7 @@ I've personally found this mental framework a very useful [frame of reference](h
 
 ### 1. Trivially automatable software development tasks
 
-The types of tasks that be autonomously performed by agents with little to no human intervention. For example:
+The types of tasks that can be autonomously performed by agents with little to no human intervention. For example:
 
 - Ticket triage
 - Creation of regression tests for open bugs
@@ -65,7 +65,7 @@ The types of tasks that be autonomously performed by agents with little to no hu
 
 ### 2. Goal-based software engineering
 
-I named this zone "goal-based" software engineering because I want to contrast it to zone `1` which is mostly well-defined "task-based" software engineering. For lack of a better way to describe it, I'd call this work "stuff that senior/principal software engineers do", such as long-term stewardship of projects/codebases, high-level software arquitecture, design and development of technically complex features, etc. Not the type of tasks agents excel at.
+I named this zone "goal-based" software engineering because I want to contrast it to zone `1` which is mostly well-defined "task-based" software engineering. For lack of a better way to describe it, I'd call this work "stuff that senior/principal software engineers do", such as long-term stewardship of projects/codebases, high-level software architecture, design and development of technically complex features, etc. Not the type of tasks agents excel at.
 
 In general I would say these are tasks that require some level of [taste](/posts/philosophy-of-code-design/).
 
@@ -79,7 +79,7 @@ Fundamentally, the point of this type of work is to shift tasks from zones `2` a
 
 Software engineering tasks that humans could do by themselves, but by leveraging coding agents they now do it a lot faster. Standard feature development falls under this umbrella, which therefore means that most of software engineers' time is spent here.
 
-I wonder how this category will look in the future, specially when taking into consideration that companies are very economically motivated to make feature development as cheap as possible.
+I wonder how this category will look in the future, especially when taking into consideration that companies are very economically motivated to make feature development as cheap as possible.
 
 ## Take #2 - Verification, verification, verification
 
@@ -122,10 +122,10 @@ Organizations that invested the necessary resources to make their software devel
 
 [^4]: This take isn't really related to software engineering but it's a good one to close this blog post.
 
-Every time that I see someone try to pass blatanly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrend their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+Every time that I see someone try to pass blatantly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrender their public-facing writing to LLMs so willingly: do you really value your own writing this little?
 
-As people become better at spotting AI-generated text, they will come to appreciate human-crafted text as a sign of quality and care, much like a watch lover appreciates the effort it goes into making a Rolex or a Grand Seiko. At least that's my hope.
+As people become better at spotting AI-generated text, they will come to appreciate human-crafted text as a sign of quality and care, much like a watch lover appreciates the effort that goes into making a Rolex or a Grand Seiko. At least that's my hope.
 
-Every single word, every sentence, every paragraph in this website was written by hand, because I **care**. I care deeply that my thoughts are reflected, to the best of my ability, in the words I write. I care because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
+Every single word, every sentence, every paragraph on this website was written by hand, because I **care**. I care deeply that my thoughts are reflected, to the best of my ability, in the words I write. I care because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
 
 I hope you care too.
