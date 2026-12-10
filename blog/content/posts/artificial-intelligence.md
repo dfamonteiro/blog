@@ -15,7 +15,7 @@ I keep having the same discussions about AI and LLMs with my work colleagues and
 
 ## An undeniable future is coming
 
-As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] is still fresh in my mind. It's hard to understate the magnitude of this achievement - one of the most notorious problems in mathematics, so difficult that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
+As I write these words, the news that [the Riemann hypothesis has been proved by Claude](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)[^1] is still fresh in my mind. It's hard to overstate the magnitude of this achievement - one of the most notorious problems in mathematics, so difficult that it resisted more than 150 years of analysis by brilliant mathematicians, solved by AI models. Still hard to believe.
 
 [^1]: [Levent Alpöge](https://alpo.ge/) also deserves credit for this monumental milestone.
 
@@ -65,7 +65,7 @@ The types of tasks that can be autonomously performed by agents with little to n
 
 ### 2. Goal-based software engineering
 
-I named this zone "goal-based" software engineering because I want to contrast it to zone `1` which is mostly well-defined "task-based" software engineering. For lack of a better way to describe it, I'd call this work "stuff that senior/principal software engineers do", such as long-term stewardship of projects/codebases, high-level software architecture, design and development of technically complex features, etc. Not the type of tasks agents excel at.
+I named this zone "goal-based" software engineering because I want to contrast it with zone `1`, which is mostly well-defined "task-based" software engineering. For lack of a better way to describe it, I'd call this work "stuff that senior/principal software engineers do", such as long-term stewardship of projects/codebases, high-level software architecture, design and development of technically complex features, etc. Not the type of tasks agents excel at.
 
 In general I would say these are tasks that require some level of [taste](/posts/philosophy-of-code-design/).
 
@@ -100,29 +100,29 @@ Do yourself a favour and invest in the [testability](https://martinfowler.com/ar
 
 ## Take #3 - Beware of [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law)
 
-You should spend some time reflecting on what would happen if the time an engineer spends doing $x$ task on a daily basis goes to 0. For example: if you invest all your efforts into making backend and frontend development easier for agents, you might accidentally end up in a situation where agents get to have all the fun of developing new features, while you are stuck with the unenviable job of writing tests for the code the LLM made!
+You should spend some time reflecting on what happens if hypothetically the time an engineer spends performing any given task goes to 0. For example: if you invest all your efforts into making backend and frontend development easier for agents, you might accidentally end up in a situation where agents get to have all the fun of developing new features, while you are stuck with the unenviable job of writing tests for the code the LLM made!
 
 Always think ahead to avoid these types of situations.
 
 ## Take #4 - The programmer is dead, long live the software engineer
 
-The era of the programmer that simply implements user stories and goes home is over - LLMs will eventually take over this type of work. As standard programming tasks get more and more automated, the role of a software engineer will expand vertically (i.e. [software architecture, high-level stewardship of the codebase](#2-goal-based-software-engineering), responsibilities previously only held by principal engineers) and/or laterally (by becoming domain experts).
+The era of the programmer who simply implements user stories and goes home is over - LLMs will eventually take over this type of work. As standard programming tasks get more and more automated, the role of a software engineer will expand vertically (i.e. [software architecture, high-level stewardship of the codebase](#2-goal-based-software-engineering), responsibilities previously only held by principal engineers) and/or laterally (by becoming domain experts).
 
 ## Take #5 - Software engineer/product owner hybrids will take over the world
 
-One of the biggest challenges in product development is that the PO that knows _what_ to build and the software engineer that knows _how_ to build it are two different persons, and getting these two personas to work together seamlessly and productively is a massive challenge.
+One of the biggest challenges in product development is that the PO that knows _what_ to build and the software engineer that knows _how_ to build it are two different people, and getting these two personas to work together seamlessly and productively is a massive challenge.
 
-Incidentally, if you happen to be one of the rare cases that not only has a strong product vision, but also has serious technical chops, your only limiting factor will be your ability to leverage coding agents. The sky is the limit - good luck, and godspeed!
+Incidentally, if you happen to be one of the rare cases that not only has a strong product vision but also has serious technical chops, your only limiting factor will be your ability to leverage coding agents. The sky is the limit - good luck, and godspeed!
 
 ## Take #6 - Most agentic development problems are actually developer experience problems
 
-Organizations that invested the necessary resources to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
+Organizations that have invested the necessary resources to make their software development lifecycle as pleasant and effortless as possible will be extremely successful in leveraging coding agents. Everyone else that hasn't taken DevEx seriously will suffer until they get their act together.
 
 ## Take #7 - Human writing will become a sign of caring[^4]
 
 [^4]: This take isn't really related to software engineering but it's a good one to close this blog post.
 
-Every time that I see someone try to pass blatantly AI-generated text as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrender their public-facing writing to LLMs so willingly: do you really value your own writing this little?
+Every time that I see someone try to pass blatantly AI-generated text off as their own, I have to assume they just **do not care** about what they are writing; and if they don't care about what they are writing, then I can't be bothered reading it. I'm shocked that people and companies surrender their public-facing writing to LLMs so willingly: do you really value your own writing this little?
 
 As people become better at spotting AI-generated text, they will come to appreciate human-crafted text as a sign of quality and care, much like a watch lover appreciates the effort that goes into making a Rolex or a Grand Seiko. At least that's my hope.
 
