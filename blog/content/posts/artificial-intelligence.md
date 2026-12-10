@@ -1,11 +1,11 @@
 ﻿+++
-draft = true
+draft = false
 date = 2026-12-03T12:42:06+00:00
 title = "Reflections on the future of software engineering"
 description = ""
 slug = ""
 authors = ["Daniel Monteiro"]
-tags = []
+tags = ["Programming", "Software Engineering", "Opinion"]
 categories = []
 externalLink = ""
 series = []
