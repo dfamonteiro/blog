@@ -3,12 +3,12 @@ namespace Handover;
 
 
 /// <summary>
-/// Represents a Task's intention of sending a Panel
+/// Represents a Task's intention of sending a <typeparamref name="T"/> object
 /// </summary>
 struct SendOrder<T>
 {
     /// <summary>
-    /// Unique Id for this order
+    /// Unique Id for this order.
     /// </summary>
     required public Guid Id;
 
@@ -18,50 +18,85 @@ struct SendOrder<T>
     required public Guid? ReservedReceiverId;
 
     /// <summary>
-    /// The panel to be sent to the next machine.
+    /// The object to be sent to the next machine.
     /// </summary>
     required public T Entity;
 
     /// <summary>
-    /// Signal mechanism to wake up the Task behind this order once a match is found
+    /// Signal mechanism to wake up the Task behind this order once a match is found.
     /// </summary>
     required public TaskCompletionSource<bool> Notification;
 }
 
 /// <summary>
-/// Represents a Task's intention of receiving a Panel
+/// Represents a Task's intention of receiving an object.
 /// </summary>
 struct ReceiveOrder
 {
     /// <summary>
-    /// Unique Id for this order
+    /// Unique Id for this order.
     /// </summary>
     required public Guid Id;
 
     /// <summary>
-    /// Signal mechanism to wake up the Task behind this order once a match is found
+    /// Signal mechanism to wake up the Task behind this order once a match is found.
     /// </summary>
     required public TaskCompletionSource<bool> Notification;
 }
 
-class ZeroQueue<T>
+/// <summary>
+/// An asynchronous, zero-capacity, multi-producer multi-consumer (MPMC) rendezvous queue.
+///
+/// <para>
+/// <see cref="ZeroQueue{T}"/> models a synchronous handover point between independent producers
+/// and consumers, where no buffering is allowed: a send operation can only complete if a
+/// corresponding receive operation is ready, and vice versa.
+/// <br/>
+/// Internally, the queue is implemented as a pair of pending "send" and "receive" orders,
+/// protected by an asynchronous mutex. A send and a receive are matched atomically, at which
+/// point the payload is transferred and both awaiting operations complete successfully.
+/// </para>
+/// 
+/// More information about the inner workings of this data structure can be found in this blog post:
+/// https://dfamonteiro.com/posts/perfect-handover/.
+/// </summary>
+/// <typeparam name="T">
+/// The type of entity being transferred between producers and consumers.
+/// </typeparam>
+public class ZeroQueue<T>
 {
     /// <summary>
-    /// Pending send orders
+    /// Number of pending send orders.
+    /// </summary>
+    public int SendOrderCount
+    {
+        get { return SendOrders.Count; }
+    }
+
+    /// <summary>
+    /// Number of pending receive orders.
+    /// </summary>
+    public int ReceiveOrderCount
+    {
+        get { return ReceiveOrders.Count; }
+    }
+
+    /// <summary>
+    /// Pending send orders.
     /// </summary>
     private List<SendOrder<T>> SendOrders = new();
 
     /// <summary>
-    /// Pending receive orders
+    /// Pending receive orders.
     /// </summary>
     private List<ReceiveOrder> ReceiveOrders = new();
-    
+
     /// <summary>
     /// Mutex that protects accesses to the <see cref="SendOrders"/> and <see cref="ReceiveOrders"/> fields.
     /// </summary>
     private readonly SemaphoreSlim QueueLock = new SemaphoreSlim(1, 1);
 
-    
+
     /// <summary>
     /// Remove order from <see cref="ReceiveOrders"/> and cancel the associated Task, if it exists.
     /// This function must only be called if <see cref="QueueLock"/> is acquired.
@@ -119,12 +154,16 @@ class ZeroQueue<T>
         return null;
     }
 
-    
+
     /// <summary>
-    /// Attempts to send the panel to the next machine.
+    /// Attempts to send a <paramref name="entity"/> object to the next machine.
+    /// Will only succeed if the machine on the other side is ready to receive the <paramref name="entity"/>.
     /// </summary>
-    /// <returns>true if the handover of the panel is successful, false if a timeout or cancellation is triggered.</returns>
-    public async Task<bool> TrySendAsync(T panel, TimeSpan timeout, CancellationToken cancellationToken)
+    /// <param name="entity">The object to be sent.</param>
+    /// <param name="timeout">Timeout for the operation.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>True if the handover was completed, false if the handover was unsuccessful.</returns>
+    public async Task<bool> TrySendAsync(T entity, TimeSpan timeout, CancellationToken cancellationToken)
     {
         Guid orderId = Guid.NewGuid();
         Guid? receiverId = null;
@@ -144,16 +183,15 @@ class ZeroQueue<T>
         {
             Id = orderId,
             ReservedReceiverId = receiverId,
-            Entity = panel,
+            Entity = entity,
             Notification = notification,
         });
         QueueLock.Release();
 
-        // We're creating this combinedCts so that we can terminate the sleepTask
+        // By creating this cancelSleep cancellation token source and linking it to our cancellationToken argument, 
+        // we're able to to force the cancellation of the sleepTask task.
         CancellationTokenSource cancelSleep = new();
         using var combinedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, cancelSleep.Token);
-
-        Task<bool> notificationTask = notification.Task;
 
         // If receiverId != null, we know that we've woken up a receiver task that will be looking for our send order.
         //
@@ -164,26 +202,26 @@ class ZeroQueue<T>
         Task sleepTask = Task.Delay(receiverId == null ? timeout : Timeout.InfiniteTimeSpan, combinedCts.Token);
 
         // Wait until something happens to one of these two tasks
-        await Task.WhenAny(notificationTask, sleepTask);
+        await Task.WhenAny(notification.Task, sleepTask);
 
         // Cancel the sleep task, if it's not already finished
         // We have to do this to avoid having a memory leak (this sleepTask is not garbage-collected when we exit the function).
         cancelSleep.Cancel();
 
-        if (notificationTask.IsCompletedSuccessfully)
+        if (notification.Task.IsCompletedSuccessfully)
         {
-            // A receiver task triggered our notification task, removed our send order, and and returned the panel.
-            // The panel has been handed over successfully, we're done here!
+            // A receiver task triggered our notification task, removed our send order, and and returned the entity.
+            // The entity has been handed over successfully, we're done here!
             return true;
         }
         else // The sleep task completed
         {
             await QueueLock.WaitAsync(); // By holding the lock we ensure that we have exclusive access to our own notificationTask.
-            
-            if (notificationTask.IsCompletedSuccessfully) // The notification task was triggered immediately after the sleep task.
+
+            if (notification.Task.IsCompletedSuccessfully) // The notification task was triggered immediately after the sleep task.
             {
-                // A receiver task triggered our notification task, removed our send order, and and returned the panel.
-                // The panel has been handed over successfully, we're done here!
+                // A receiver task triggered our notification task, removed our send order, and and returned the entity.
+                // The entity has been handed over successfully, we're done here!
                 QueueLock.Release();
                 return true;
             }
@@ -198,12 +236,15 @@ class ZeroQueue<T>
         }
     }
 
-    
+
     /// <summary>
-    /// Attempts to receive a panel from the previous machine.
+    /// Attempts to receive a <typeparamref name="T"/> object from the previous machine.
+    /// Will only succeed if the machine on the other side is ready to send a <typeparamref name="T"/> object.
     /// </summary>
-    /// <returns>true & the panel if the handover is successful, false if a timeout or cancellation is triggered.</returns>
-    public async Task<(bool Success, T? Panel)> TryReceiveAsync(TimeSpan timeout, CancellationToken cancellationToken)
+    /// <param name="timeout">Timeout for the operation.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>True &amp; the entity if the handover is successful, false if a timeout or cancellation is triggered.</returns>
+    public async Task<(bool Success, T? Entity)> TryReceiveAsync(TimeSpan timeout, CancellationToken cancellationToken)
     {
         Guid orderId = Guid.NewGuid();
         TaskCompletionSource<bool> notification = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -212,7 +253,7 @@ class ZeroQueue<T>
         int? matchIndex = FindSendOrderByReservedId(null); // Looking for a SendOrder with a null ReservedReceiverId
         if (matchIndex != null) // There's an unmatched SendOrder waiting for us
         {
-            // If there's a send order already waiting there, we can immediately return that send order's panel.
+            // If there's a send order already waiting there, we can immediately return that send order's object.
             var res = (true, SendOrders[(int)matchIndex].Entity);
 
             SendOrders[(int)matchIndex].Notification.SetResult(true); // Notify the sender.
@@ -232,24 +273,24 @@ class ZeroQueue<T>
             QueueLock.Release();
         }
 
-        // We're creating this combinedCts so that we can terminate the sleepTask
+        // By creating this cancelSleep cancellation token source and linking it to our cancellationToken argument, 
+        // we're able to to force the cancellation of the sleepTask task.
         CancellationTokenSource cancelSleep = new();
         using var combinedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, cancelSleep.Token);
 
-        Task<bool> notificationTask = notification.Task;
         Task sleepTask = Task.Delay(timeout, combinedCts.Token);
-        
+
         // Wait until something happens to one of these two tasks
-        await Task.WhenAny(notificationTask, sleepTask);
+        await Task.WhenAny(notification.Task, sleepTask);
 
         // Cancel the sleep task, if it's not already finished
         // We have to do this to avoid having a memory leak (this sleepTask is not garbage-collected when we exit the function).
         cancelSleep.Cancel();
 
         // By holding the lock we ensure that we have exclusive access to our own notificationTask.
-        await QueueLock.WaitAsync(); 
+        await QueueLock.WaitAsync();
 
-        if (notificationTask.IsCompletedSuccessfully)
+        if (notification.Task.IsCompletedSuccessfully)
         {
             // We're guaranteed to have a SendOrder reserved for us
             int sendOrderIndex = (int)FindSendOrderByReservedId(orderId)!;
