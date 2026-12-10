@@ -1,6 +1,6 @@
 ﻿+++
 draft = false
-date = 2026-12-03T12:42:06+00:00
+date = 2026-12-10T01:14:33+00:00
 title = "Reflections on the future of software engineering"
 description = ""
 slug = ""
