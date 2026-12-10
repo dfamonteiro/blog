@@ -126,6 +126,6 @@ Every time that I see someone try to pass blatantly AI-generated text off as the
 
 As people become better at spotting AI-generated text, they will come to appreciate human-crafted text as a sign of quality and care, much like a watch lover appreciates the effort that goes into making a Rolex or a Grand Seiko. At least that's my hope.
 
-Every single word, every sentence, every paragraph on this website was written by hand, because I **care**. I care deeply that my thoughts are reflected, to the best of my ability, in the words I write. I care because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
+As a final note, every word, every sentence, every paragraph on this website was written by hand, because I **care**. I care deeply that my thoughts are reflected, to the best of my ability, in the words I write. I care because I value the time that you, dear reader, spend reading my poorly crafted tapestries of words and ideas.
 
 I hope you care too.
