@@ -58,7 +58,7 @@ class Machine
         {
             throw new NullReferenceException(nameof(Input));
         }
-        return (await Input.Queue.TryReceiveAsync(Timeout.InfiniteTimeSpan, CancellationToken.None)).Panel!;
+        return (await Input.Queue.TryReceiveAsync(Timeout.InfiniteTimeSpan, CancellationToken.None)).Entity!;
     }
 }
 

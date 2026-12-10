@@ -33,6 +33,58 @@
 public class ZeroQueue<T, TKey> where TKey : notnull, IEquatable<TKey>
 {
     /// <summary>
+    /// A pending send operation for a logical queue.
+    /// </summary>
+    private struct SendOrder<TValue, TOrderKey>
+    {
+        /// <summary>
+        /// Unique identifier for this order.
+        /// </summary>
+        public required Guid Id;
+
+        /// <summary>
+        /// Key of the logical queue to which this order belongs.
+        /// </summary>
+        public required TOrderKey Key;
+
+        /// <summary>
+        /// Identifier of the receiver reserved for this order, if any.
+        /// </summary>
+        public required Guid? ReservedReceiverId;
+
+        /// <summary>
+        /// Value to hand over to the receiver.
+        /// </summary>
+        public required TValue Entity;
+
+        /// <summary>
+        /// Signals when the receiver has taken the value.
+        /// </summary>
+        public required TaskCompletionSource<bool> Notification;
+    }
+
+    /// <summary>
+    /// A pending receive operation for a logical queue.
+    /// </summary>
+    private struct ReceiveOrder<TOrderKey>
+    {
+        /// <summary>
+        /// Unique identifier for this order.
+        /// </summary>
+        public required Guid Id;
+
+        /// <summary>
+        /// Key of the logical queue to which this order belongs.
+        /// </summary>
+        public required TOrderKey Key;
+
+        /// <summary>
+        /// Signals when a sender has reserved a value for this receiver.
+        /// </summary>
+        public required TaskCompletionSource<bool> Notification;
+    }
+
+    /// <summary>
     /// Pending send orders.
     /// </summary>
     private List<SendOrder<T, TKey>> SendOrders = new();
