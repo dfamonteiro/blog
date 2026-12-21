@@ -4,8 +4,7 @@ namespace FastForward;
 
 class Machine : LineEquipment
 {
-    public Machine(string name)
-        : base(name)
+    public Machine(string name) : base(name)
     {
     }
 

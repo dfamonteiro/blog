@@ -6,8 +6,7 @@ class Unloader : LineEquipment
 {
     private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Unloader(string name)
-        : base(name)
+    public Unloader(string name) : base(name)
     {
     }
 

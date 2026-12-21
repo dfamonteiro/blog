@@ -6,8 +6,7 @@ class Loader : LineEquipment
 {
     private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Loader(string name)
-        : base(name)
+    public Loader(string name) : base(name)
     {
     }
 
