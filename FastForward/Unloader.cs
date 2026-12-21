@@ -3,14 +3,13 @@ using System.Threading.Channels;
 
 namespace FastForward;
 
-class Unloader
+class Unloader : LineEquipment
 {
-    private readonly ZeroQueue<Panel> input;
     private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Unloader(ZeroQueue<Panel> input)
+    public Unloader(string name, ZeroQueue<Panel> input)
+        : base(name, input ?? throw new ArgumentNullException(nameof(input)), null)
     {
-        this.input = input;
     }
 
     public ValueTask<Panel> UnloadAsync(CancellationToken cancellationToken = default)
@@ -18,12 +17,12 @@ class Unloader
         return buffer.Reader.ReadAsync(cancellationToken);
     }
 
-    public async Task RunAsync(CancellationToken cancellationToken)
+    public override async Task RunAsync(CancellationToken cancellationToken)
     {
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var received = await input.TryReceiveAsync(Timeout.InfiniteTimeSpan, cancellationToken);
+            var received = await Input!.TryReceiveAsync(Timeout.InfiniteTimeSpan, cancellationToken);
             if (!received.Success || received.Entity is null)
                 throw new InvalidOperationException("Failed to receive a panel.");
 

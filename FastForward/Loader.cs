@@ -3,14 +3,13 @@ using System.Threading.Channels;
 
 namespace FastForward;
 
-class Loader
+class Loader : LineEquipment
 {
-    private readonly ZeroQueue<Panel> output;
     private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Loader(ZeroQueue<Panel> output)
+    public Loader(string name, ZeroQueue<Panel> output)
+        : base(name, null, output ?? throw new ArgumentNullException(nameof(output)))
     {
-        this.output = output;
     }
 
     public ValueTask LoadAsync(Panel panel, CancellationToken cancellationToken = default)
@@ -19,12 +18,12 @@ class Loader
         return buffer.Writer.WriteAsync(panel, cancellationToken);
     }
 
-    public async Task RunAsync(CancellationToken cancellationToken)
+    public override async Task RunAsync(CancellationToken cancellationToken)
     {
         while (true)
         {
             Panel panel = await buffer.Reader.ReadAsync(cancellationToken);
-            await output.TrySendAsync(panel, Timeout.InfiniteTimeSpan, cancellationToken);
+            await Output!.TrySendAsync(panel, Timeout.InfiniteTimeSpan, cancellationToken);
         }
     }
 }
