@@ -5,16 +5,17 @@ namespace FastForward;
 
 class Loader
 {
-    private readonly ZeroQueue<int> output;
-    private readonly Channel<int> buffer = Channel.CreateBounded<int>(16);
+    private readonly ZeroQueue<Panel> output;
+    private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Loader(ZeroQueue<int> output)
+    public Loader(ZeroQueue<Panel> output)
     {
         this.output = output;
     }
 
-    public ValueTask LoadAsync(int panel, CancellationToken cancellationToken = default)
+    public ValueTask LoadAsync(Panel panel, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(panel);
         return buffer.Writer.WriteAsync(panel, cancellationToken);
     }
 
@@ -22,7 +23,7 @@ class Loader
     {
         while (true)
         {
-            int panel = await buffer.Reader.ReadAsync(cancellationToken);
+            Panel panel = await buffer.Reader.ReadAsync(cancellationToken);
             await output.TrySendAsync(panel, Timeout.InfiniteTimeSpan, cancellationToken);
         }
     }

@@ -5,15 +5,15 @@ namespace FastForward;
 
 class Unloader
 {
-    private readonly ZeroQueue<int> input;
-    private readonly Channel<int> buffer = Channel.CreateBounded<int>(16);
+    private readonly ZeroQueue<Panel> input;
+    private readonly Channel<Panel> buffer = Channel.CreateBounded<Panel>(16);
 
-    public Unloader(ZeroQueue<int> input)
+    public Unloader(ZeroQueue<Panel> input)
     {
         this.input = input;
     }
 
-    public ValueTask<int> UnloadAsync(CancellationToken cancellationToken = default)
+    public ValueTask<Panel> UnloadAsync(CancellationToken cancellationToken = default)
     {
         return buffer.Reader.ReadAsync(cancellationToken);
     }
@@ -24,7 +24,7 @@ class Unloader
         {
             cancellationToken.ThrowIfCancellationRequested();
             var received = await input.TryReceiveAsync(Timeout.InfiniteTimeSpan, cancellationToken);
-            if (!received.Success)
+            if (!received.Success || received.Entity is null)
                 throw new InvalidOperationException("Failed to receive a panel.");
 
             await buffer.Writer.WriteAsync(received.Entity, cancellationToken);

@@ -1,21 +1,26 @@
+using Microsoft.Extensions.Logging;
+
 namespace FastForward;
 
 class Program
 {
     static async Task Main(string[] args)
     {
-        var line = new AssemblyLine("Machine 1", "Machine 2", "Machine 3", "Machine 4");
+        using var loggerFactory = LoggerFactory.Create(builder =>
+            builder.AddSimpleConsole(options => options.IncludeScopes = true));
+        var logger = loggerFactory.CreateLogger<AssemblyLine>();
+        var line = new AssemblyLine(logger, "Machine 1", "Machine 2", "Machine 3", "Machine 4");
         using var cancellation = new CancellationTokenSource();
         const int panelCount = 10;
         Task processing = line.RunAsync(cancellation.Token);
         for (int panel = 0; panel < panelCount; panel++)
         {
-            await line.Loader.LoadAsync(panel);
+            await line.Loader.LoadAsync(new Panel($"Panel {panel}"));
         }
 
         for (int panel = 0; panel < panelCount; panel++)
         {
-            if (await line.Unloader.UnloadAsync() != panel)
+            if ((await line.Unloader.UnloadAsync()).Name != $"Panel {panel}")
                 throw new InvalidOperationException("Panels arrived out of order.");
         }
 

@@ -1,4 +1,5 @@
 using Handover;
+using Microsoft.Extensions.Logging;
 
 namespace FastForward;
 
@@ -8,16 +9,17 @@ class AssemblyLine
     public Loader Loader { get; }
     public Unloader Unloader { get; }
 
-    public AssemblyLine(params string[] machineNames)
+    public AssemblyLine(ILogger logger, params string[] machineNames)
     {
+        ArgumentNullException.ThrowIfNull(logger);
         ArgumentNullException.ThrowIfNull(machineNames);
         ArgumentOutOfRangeException.ThrowIfZero(machineNames.Length);
 
         var queues = Enumerable.Range(0, machineNames.Length + 1)
-            .Select(_ => new ZeroQueue<int>())
+            .Select(_ => new ZeroQueue<Panel>())
             .ToArray();
         machines = Enumerable.Range(0, machineNames.Length)
-            .Select(i => new Machine(machineNames[i], queues[i], queues[i + 1]))
+            .Select(i => new Machine(machineNames[i], queues[i], queues[i + 1], logger))
             .ToArray();
         Loader = new Loader(queues[0]);
         Unloader = new Unloader(queues[^1]);
