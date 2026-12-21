@@ -4,7 +4,7 @@ namespace FastForward;
 
 class Program
 {
-    static async Task Main(string[] args)
+    static async Task TempMain()
     {
         using var loggerFactory = LoggerFactory.Create(builder =>
             builder.AddSimpleConsole(options => options.IncludeScopes = true));
@@ -43,5 +43,11 @@ class Program
         }
 
         Console.WriteLine($"{panelCount} panels passed through all four machines.");
+    }
+
+    static void Main(string[] args)
+    {
+        //TODO: queue-based async runtime test
+        TempMain().GetAwaiter().GetResult();
     }
 }
