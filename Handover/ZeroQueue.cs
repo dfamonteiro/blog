@@ -236,6 +236,16 @@ public class ZeroQueue<T>
         }
     }
 
+    /// <summary>
+    /// Sends a <paramref name="entity"/> object to the next machine.
+    /// Will only succeed if the machine on the other side is ready to receive the <paramref name="entity"/>.
+    /// </summary>
+    /// <param name="entity">The object to be sent.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task SendAsync(T entity, CancellationToken cancellationToken = default)
+    {
+        await TrySendAsync(entity, Timeout.InfiniteTimeSpan, cancellationToken);
+    }
 
     /// <summary>
     /// Attempts to receive a <typeparamref name="T"/> object from the previous machine.
@@ -310,5 +320,15 @@ public class ZeroQueue<T>
             cancellationToken.ThrowIfCancellationRequested(); // Propagate the cancellation if necessary.
             return (false, default);
         }
+    }
+
+    /// <summary>
+    /// Receives a <typeparamref name="T"/> object from the previous machine.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The received entity.</returns>
+    public async Task<T> ReceiveAsync(CancellationToken cancellationToken = default)
+    {
+        return (await TryReceiveAsync(Timeout.InfiniteTimeSpan, cancellationToken)).Entity!;
     }
 }
