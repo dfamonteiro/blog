@@ -6,7 +6,6 @@ class Panel
 
     public Panel(string name)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
         Name = name;
     }
 }

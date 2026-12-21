@@ -6,28 +6,22 @@ namespace FastForward;
 class AssemblyLine
 {
     private readonly LineEquipment[] components;
-    public Loader Loader { get; }
-    public Unloader Unloader { get; }
-
-    public AssemblyLine(ILogger logger, params string[] machineNames)
+    public AssemblyLine(ILogger logger, LineEquipment[] components)
     {
-        ArgumentNullException.ThrowIfNull(logger);
-        ArgumentNullException.ThrowIfNull(machineNames);
-        ArgumentOutOfRangeException.ThrowIfZero(machineNames.Length);
+        this.components = components;
+        foreach (var component in components)
+            component.Logger = logger;
 
-        var queues = Enumerable.Range(0, machineNames.Length + 1)
-            .Select(_ => new ZeroQueue<Panel>())
-            .ToArray();
-        var machines = Enumerable.Range(0, machineNames.Length)
-            .Select(i => new Machine(machineNames[i], queues[i], queues[i + 1], logger))
-            .ToArray();
-        Loader = new Loader("Loader", queues[0]);
-        Unloader = new Unloader("Unloader", queues[^1]);
-        components = new LineEquipment[] { Loader }.Concat(machines).Append(Unloader).ToArray();
+        for (int i = 0; i < components.Length - 1; i++)
+        {
+            var queue = new ZeroQueue<Panel>();
+            components[i].Output = queue;
+            components[i + 1].Input = queue;
+        }
     }
 
     public Task RunAsync(CancellationToken cancellationToken)
     {
-        return Task.WhenAll(components.Select(component => component.RunAsync(cancellationToken)));
+        return Task.WhenAll(components.Select(component => component.InternalRunAsync(cancellationToken)));
     }
 }
