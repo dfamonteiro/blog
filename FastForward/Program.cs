@@ -9,28 +9,26 @@ class Program
         using var loggerFactory = LoggerFactory.Create(builder =>
             builder.AddSimpleConsole(options => options.IncludeScopes = true));
         var logger = loggerFactory.CreateLogger<AssemblyLine>();
-        var loader = new Loader("Loader");
-        var unloader = new Unloader("Unloader");
         var line = new AssemblyLine(logger,
         [
-            loader,
+            new Loader("Loader"),
             new Machine("Machine 1"),
             new Machine("Machine 2"),
             new Machine("Machine 3"),
             new Machine("Machine 4"),
-            unloader
+            new Unloader("Unloader")
         ]);
         using var cancellation = new CancellationTokenSource();
         const int panelCount = 10;
         Task processing = line.RunAsync(cancellation.Token);
         for (int panel = 0; panel < panelCount; panel++)
         {
-            await loader.LoadAsync(new Panel($"Panel {panel}"));
+            await line.GetLineEquipment<Loader>("Loader").LoadAsync(new Panel($"Panel {panel}"));
         }
 
         for (int panel = 0; panel < panelCount; panel++)
         {
-            if ((await unloader.UnloadAsync()).Name != $"Panel {panel}")
+            if ((await line.GetLineEquipment<Unloader>("Unloader").UnloadAsync()).Name != $"Panel {panel}")
                 throw new InvalidOperationException("Panels arrived out of order.");
         }
 

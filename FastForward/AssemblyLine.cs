@@ -24,4 +24,9 @@ class AssemblyLine
     {
         return Task.WhenAll(components.Select(component => component.InternalRunAsync(cancellationToken)));
     }
+
+    public T GetLineEquipment<T>(string name) where T : LineEquipment
+    {
+        return components.OfType<T>().First(component => component.Name == name);
+    }
 }
