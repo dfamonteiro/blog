@@ -167,7 +167,7 @@ public class ZeroQueue<T>
     {
         Guid orderId = Guid.NewGuid();
         Guid? receiverId = null;
-        TaskCompletionSource<bool> notification = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<bool> notification = new();
 
         await QueueLock.WaitAsync();
         // If there's a receive order waiting for a new send order, wake it up and remove that receive order!
@@ -257,7 +257,7 @@ public class ZeroQueue<T>
     public async Task<(bool Success, T? Entity)> TryReceiveAsync(TimeSpan timeout, CancellationToken cancellationToken)
     {
         Guid orderId = Guid.NewGuid();
-        TaskCompletionSource<bool> notification = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<bool> notification = new();
 
         await QueueLock.WaitAsync();
         int? matchIndex = FindSendOrderByReservedId(null); // Looking for a SendOrder with a null ReservedReceiverId
