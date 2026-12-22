@@ -1,6 +1,5 @@
 using Handover;
 using Microsoft.Extensions.Logging;
-using System.Collections.Concurrent;
 
 namespace FastForward;
 
@@ -84,39 +83,27 @@ class Program
 
 class LoggingSynchronizationContext : SynchronizationContext
 {
-    private readonly ConcurrentQueue<(SendOrPostCallback Callback, object? State)> queue = new();
-    private readonly AutoResetEvent workAvailable = new(false);
+    private int recursionLevel;
 
     public override void Post(SendOrPostCallback callback, object? state)
     {
-        queue.Enqueue((callback, state));
-        workAvailable.Set();
+        SetSynchronizationContext(this);
+        int level = Interlocked.Increment(ref recursionLevel);
+        Console.WriteLine($"Post on thread {Environment.CurrentManagedThreadId}, active callbacks {level}");
+        try
+        {
+            callback(state);
+        }
+        finally
+        {
+            if (Interlocked.Decrement(ref recursionLevel) == 0)
+                Console.WriteLine("All active callbacks have returned");
+        }
     }
 
     public void Run(Func<Task> action)
     {
         SetSynchronizationContext(this);
-        Task task = action();
-        _ = task.ContinueWith(
-            _ => workAvailable.Set(),
-            CancellationToken.None,
-            TaskContinuationOptions.ExecuteSynchronously,
-            TaskScheduler.Default
-        );
-
-        while (!task.IsCompleted)
-        {
-            Console.WriteLine($"Pending continuations: {queue.Count}");
-            if (queue.TryDequeue(out var work))
-            {
-                work.Callback(work.State);
-            }
-            else
-            {
-                workAvailable.WaitOne();
-            }
-        }
-
-        task.GetAwaiter().GetResult();
+        action().GetAwaiter().GetResult();
     }
 }
